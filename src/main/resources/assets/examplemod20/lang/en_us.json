@@ -12,5 +12,7 @@
   "examplemod20.configuration.magicNumber": "Magic Number",
 
   "attribute.name.examplemod20.air_jumps": "jump(s) in the air",
-  "tooltip.examplemod20.air_jumps_done": "Air jumps performed: %s"
+  "tooltip.examplemod20.air_jumps_done": "Air jumps performed: %s",
+  "entity.examplemod20.mountain_warden": "Mountain Warden",
+  "item.examplemod20.mountain_warden_spawn_egg": "Mountain Warden Spawn Egg"
 }

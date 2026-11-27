@@ -32,6 +32,8 @@ public class ExampleMod20Client {
         ExampleMod20.LOGGER.info("HELLO FROM CLIENT not SETUP");
         ExampleMod20.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
         EntityRenderers.register(ExampleMod20.MY_ENTITY.get(), PinkSlimeThingThatIDountUnderstandRendere::new);
+        // Associate the new hostile entity type with its client-side model renderer.
+        EntityRenderers.register(ExampleMod20.MOUNTAIN_WARDEN.get(), MountainWardenRenderer::new);
     }
     @SubscribeEvent
     public static void onRegisterLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {

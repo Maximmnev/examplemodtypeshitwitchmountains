@@ -71,6 +71,18 @@ public class ExampleMod20 {
     public static final Supplier<EntityType<PinkSlimeEntity>> MY_ENTITY = ENTITY_TYPES.registerEntityType(
             "redpurplesomething", PinkSlimeEntity::new, MobCategory.MISC,
             builder -> builder.sized(4.0f, 4.0f).eyeHeight(3f));
+    // Register the boss under examplemod20:mountain_warden. MONSTER makes it
+    // hostile; the dimensions and eye height control its collision and view point.
+    public static final Supplier<EntityType<MountainBossEntity>> MOUNTAIN_WARDEN = ENTITY_TYPES.registerEntityType(
+            "mountain_warden", MountainBossEntity::new, MobCategory.MONSTER,
+            builder -> builder.sized(1.5f, 2.4f).eyeHeight(2.1f));
+
+    // Create a usable spawn egg and store its entity type in the 26.1 spawn-egg
+    // item component. setId receives a ResourceKey so NeoForge can register it.
+    public static final DeferredItem<SpawnEggItem> MOUNTAIN_WARDEN_SPAWN_EGG = ITEMS.register(
+            "mountain_warden_spawn_egg",
+            key -> new SpawnEggItem(new Item.Properties().spawnEgg(MOUNTAIN_WARDEN.get())
+                    .setId(ResourceKey.create(Registries.ITEM, key))));
     // Creates a creative tab with the id "examplemod20:example_tab" for the example item, that is placed after the combat tab
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example_tab", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.examplemod20")) //The language key for the title of your CreativeModeTab
@@ -78,7 +90,13 @@ public class ExampleMod20 {
             .icon(() -> Items.PLAYER_HEAD.getDefaultInstance())
             .displayItems((parameters, output) -> {
                 output.accept(EXAMPLE_ITEM.get());
-                output.accept(BRIDGEBILD_BLOCK_ITEM.get());// Add the example item to the tab. For your own tabs, this method is preferred over the event
+                // This former combined line is retained as a comment for reference.
+                // It was replaced by separate active lines so the new boss egg can
+                // be added clearly without duplicating the block item in the tab.
+                // output.accept(BRIDGEBILD_BLOCK_ITEM.get());// Add the example item to the tab. For your own tabs, this method is preferred over the event
+                output.accept(BRIDGEBILD_BLOCK_ITEM.get());
+                // Put the boss spawn egg in this custom tab so it can be tested in-game.
+                output.accept(MOUNTAIN_WARDEN_SPAWN_EGG.get());
             }).build());
     public static final ResourceKey<Enchantment> AMAFUNNYENCHANTMENT =
             ResourceKey.create(
@@ -125,8 +143,11 @@ public class ExampleMod20 {
 
 
 
+    // EntityType registration and attribute registration are separate steps:
+    // this event attaches the boss's health, speed, damage, and other stats.
     public void registerAttrs(EntityAttributeCreationEvent event) {
         event.put(MY_ENTITY.get(), PinkSlimeEntity.createAttributes().build());
+        event.put(MOUNTAIN_WARDEN.get(), MountainBossEntity.createAttributes().build());
     }
 
     // Навешиваем наш атрибут на игрока, иначе модификатор с ботинок не на что применять
