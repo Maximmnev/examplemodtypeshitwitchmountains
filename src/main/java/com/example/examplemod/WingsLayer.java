@@ -12,61 +12,38 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.player.PlayerSkin;
-import org.joml.Quaternionf;
 
 public class WingsLayer extends RenderLayer<AvatarRenderState,
         PlayerModel> {
 
+    // Subtopic: render layers and model composition. This layer draws the player's separate wing model.
     private final Wingss model;
+
+    private static final Identifier TEXTURE =
+            Identifier.fromNamespaceAndPath(ExampleMod20.MODID, "textures/entity/redpurplesomething.png");
 
     public WingsLayer(AvatarRenderer<AbstractClientPlayer> parent,
                       EntityModelSet models) {
         super(parent);
 
-        this.model = new Wingss(
-                models.bakeLayer(NoModelLayers.MY_LAYER)
-        );
+        this.model = new Wingss(models.bakeLayer(Wingss.LAYER_LOCATION));
     }
 
-//    @Override
-//    public void render(
-//            PoseStack poseStack,
-//            MultiBufferSource buffer,
-//            int packedLight,
-//            AvatarRenderState state,
-//            float yRot,
-//            float xRot) {
-//
-//        if (!shouldRenderWings(state))
-//            return;
-//
-//        VertexConsumer consumer =
-//                buffer.getBuffer(RenderType.entityCutout(TEXTURE));
-//
-//        model.setupAnim(state);
-//
-//        model.renderToBuffer(
-//                poseStack,
-//                consumer,
-//                packedLight,
-//                OverlayTexture.NO_OVERLAY
-//        );fiifiifiiffifiifififififififififififififififififiififififififififififififififififififififififiifififififfifiifififififififififififiififififififififiifififififiififififififififi
-//    }
+    // The former renderToBuffer path belonged to an older renderer API; 26.1 submits the model below.
     @Override
     public void submit(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, AvatarRenderState state, float yRot, float xRot) {
-        if (!state.isInvisible && state.showCape) {
-            PlayerSkin skin = state.skin;
-
+        if (!state.isInvisible && !state.isSpectator) {
             poseStack.pushPose();
-            //poseStack.translate(0.2F, 0.0F, 0.35F);
-            poseStack.mulPose(new Quaternionf().rotationZYX(-0.68F,1.48F,0.0F));
-            poseStack.mulPose(new Quaternionf().rotationZYX(0.2F,0F,0.0F));
+            poseStack.translate(0.0D, 0.0D, 0.125D);
 
 
 
 
-            submitNodeCollector.submitModel(this.model, state, poseStack, RenderTypes.entitySolid(Identifier.fromNamespaceAndPath(ExampleMod20.MODID, "textures/entity/texture1.png")), lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor, (ModelFeatureRenderer.CrumblingOverlay)null);poseStack.popPose();
+            this.model.setupAnim(state);
+            submitNodeCollector.submitModel(this.model, state, poseStack, RenderTypes.entitySolid(TEXTURE),
+                    lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor,
+                    (ModelFeatureRenderer.CrumblingOverlay) null);
+            poseStack.popPose();
 
         }
 

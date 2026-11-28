@@ -14,5 +14,8 @@
   "attribute.name.examplemod20.air_jumps": "jump(s) in the air",
   "tooltip.examplemod20.air_jumps_done": "Air jumps performed: %s",
   "entity.examplemod20.mountain_warden": "Mountain Warden",
-  "item.examplemod20.mountain_warden_spawn_egg": "Mountain Warden Spawn Egg"
+  "item.examplemod20.mountain_warden_spawn_egg": "Mountain Warden Spawn Egg",
+  "item.examplemod20.java_lesson_card": "Java Lesson Card",
+  "itemGroup.examplemod20.java_learning": "Java Learning Lab",
+  "itemGroup.examplemod20.java_topic_demos": "Java Executable Demos"
 }

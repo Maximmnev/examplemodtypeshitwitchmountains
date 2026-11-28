@@ -37,6 +37,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.List;
 import java.util.function.Supplier;
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
@@ -83,6 +84,17 @@ public class ExampleMod20 {
             "mountain_warden_spawn_egg",
             key -> new SpawnEggItem(new Item.Properties().spawnEgg(MOUNTAIN_WARDEN.get())
                     .setId(ResourceKey.create(Registries.ITEM, key))));
+
+    // Subtopic: Java registries and reusable classes. One card item type is
+    // used for 101 distinctly named lesson stacks in the Java Learning Lab tab.
+    public static final DeferredItem<JavaLessonCardItem> JAVA_LESSON_CARD = ITEMS.register(
+            "java_lesson_card",
+            key -> new JavaLessonCardItem(new Item.Properties().stacksTo(1)
+                    .setId(ResourceKey.create(Registries.ITEM, key))));
+
+    // Subtopic: item registries and executable objects. Each entry is its own registered item with its own action.
+    public static final List<DeferredItem<JavaTopicDemoItem>> JAVA_TOPIC_DEMO_ITEMS =
+            JavaTopicDemoRegistry.registerAll(ITEMS);
     // Creates a creative tab with the id "examplemod20:example_tab" for the example item, that is placed after the combat tab
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example_tab", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.examplemod20")) //The language key for the title of your CreativeModeTab
@@ -98,6 +110,28 @@ public class ExampleMod20 {
                 // Put the boss spawn egg in this custom tab so it can be tested in-game.
                 output.accept(MOUNTAIN_WARDEN_SPAWN_EGG.get());
             }).build());
+
+    // Subtopic: Minecraft UI and reusable object instances. Each lesson is a
+    // named ItemStack in this dedicated tab, not a separate registry type.
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> JAVA_LEARNING_TAB =
+            CREATIVE_MODE_TABS.register("java_learning_lab", () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.examplemod20.java_learning"))
+                    .withTabsBefore(CreativeModeTabs.COMBAT)
+                    .icon(() -> Items.BOOK.getDefaultInstance())
+                    .displayItems((parameters, output) ->
+                            JavaLessonCatalog.addLessonCards(output, JAVA_LESSON_CARD.get()))
+                    .build());
+
+    // Subtopic: in-game registries and UI. This tab exposes all uniquely usable topic-demo items.
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> JAVA_TOPIC_DEMOS_TAB =
+            CREATIVE_MODE_TABS.register("java_topic_demos", () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.examplemod20.java_topic_demos"))
+                    .withTabsBefore(CreativeModeTabs.COMBAT)
+                    .icon(() -> Items.BLAZE_ROD.getDefaultInstance())
+                    .displayItems((parameters, output) ->
+                            JavaTopicDemoRegistry.addToCreativeTab(output, JAVA_TOPIC_DEMO_ITEMS))
+                    .build());
+
     public static final ResourceKey<Enchantment> AMAFUNNYENCHANTMENT =
             ResourceKey.create(
                     Registries.ENCHANTMENT,
@@ -150,8 +184,8 @@ public class ExampleMod20 {
         event.put(MOUNTAIN_WARDEN.get(), MountainBossEntity.createAttributes().build());
     }
 
-    // Навешиваем наш атрибут на игрока, иначе модификатор с ботинок не на что применять
-    // (и getAttribute вернёт null).
+    // Add this attribute to the player so the boots' modifier has an attribute to use;
+    // otherwise getAttribute() returns null.
     private void onAttributeModification(EntityAttributeModificationEvent event) {
         event.add(EntityType.PLAYER, ModAttributes.AIR_JUMPS);
     }
