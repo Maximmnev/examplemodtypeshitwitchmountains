@@ -29,12 +29,12 @@ public class PinkSlimeEntity extends Animal {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this)); // Чтобы не тонул
-        this.goalSelector.addGoal(1, new PanicGoal(this, 1.5D));
+        this.goalSelector.addGoal(1, new PanicGoal(this, 5.5D));
         this.goalSelector.addGoal(2, new BreedGoal(this, 1.0D));
-        this.goalSelector.addGoal(3, new TemptGoal(this, 1.1D, (stack) -> stack.is(Items.CARROT), false));
+        this.goalSelector.addGoal(3, new TemptGoal(this, 5.1D, (stack) -> stack.is(Items.NETHERITE_INGOT), false));
         this.goalSelector.addGoal(4, new FollowParentGoal(this, 1.1D));
         this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 1.0D));
-        this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 6.0F));
+        this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 9.0F));
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
     }
 
@@ -42,12 +42,12 @@ public class PinkSlimeEntity extends Animal {
         return Animal.createLivingAttributes().add(Attributes.MAX_HEALTH, 10D)
                 .add(Attributes.MOVEMENT_SPEED, 0.5d)
                 .add(Attributes.FOLLOW_RANGE, 24d)
-                .add(Attributes.TEMPT_RANGE, 1d);
+                .add(Attributes.TEMPT_RANGE, 5d);
     }
 
     @Override
     public boolean isFood(ItemStack stack) {
-        return stack.is(Items.MUD);
+        return stack.is(Items.NETHERITE_INGOT);
     }
 
     @Nullable

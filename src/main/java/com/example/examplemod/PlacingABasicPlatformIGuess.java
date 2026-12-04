@@ -9,11 +9,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.Capabilities;
-
 import java.util.Objects;
 import java.util.Random;
-//import net.minecraft.world.phys.Vec3;
 
 
 public class PlacingABasicPlatformIGuess {
@@ -27,7 +24,6 @@ public class PlacingABasicPlatformIGuess {
     this.cordsmiddleblockpos = cordsmiddleblockpos;
     this.platformmakingshit(cordsmiddleblockpos,level);
     };
-
 
 
     public void platformmakingshit(BlockPos cords, Level level) {
